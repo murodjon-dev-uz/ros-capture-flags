@@ -1,0 +1,15 @@
+<launch>
+  <arg name="model" default="burger"/>
+
+  <env name="TURTLEBOT3_MODEL" value="$(arg model)"/>
+
+  <node pkg="gmapping" type="slam_gmapping" name="turtlebot3_slam_gmapping" output="screen">
+    <param name="base_frame" value="base_footprint"/>
+    <param name="odom_frame" value="odom"/>
+    <param name="map_frame" value="map"/>
+    <param name="delta" value="0.03"/>
+    <rosparam command="load" file="$(find turtlebot3_slam)/config/gmapping_params.yaml"/>
+  </node>
+
+  <node pkg="rviz" type="rviz" name="rviz" required="true" args="-d $(find turtlebot3_slam)/rviz/turtlebot3_gmapping.rviz"/>
+</launch>

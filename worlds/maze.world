@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <world name="maze_world">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    
+    <model name="maze">
+      <static>true</static>
+      <link name="link">
+        <pose>0 0 -0.05 1.570796 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>model://turtlebot-map.obj</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>model://turtlebot-map.obj</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
